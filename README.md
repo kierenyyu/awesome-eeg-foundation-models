@@ -19,7 +19,6 @@ A curated guide to pretrained models for scalp electroencephalography (EEG). Bro
   - [Distribution shift and adaptation](#distribution-shift-and-adaptation)
 - [Surveys and reviews](#surveys-and-reviews)
 - [Software and tools](#software-and-tools)
-- [Add a resource](#add-a-resource)
 
 ## Scope
 
@@ -200,15 +199,3 @@ The reading guide covers 26 papers. Start with Weng et al. for self-supervised o
 | **NeuroDoc** | Convert study descriptions and annotation rules into executable downstream EEG tasks. | [Paper](https://neurips.cc/virtual/2026/poster/139164) · [Code](https://github.com/Baizhige/neurodoc) · [Standardized datasets](https://eeg.fm/datasets/) |
 | **NeuroInfra** | Look up model input requirements and adapters for evaluating pretrained and supervised models through a common interface. | [Model registry and interface](https://neuroinfra.net/models) |
 | **ZarrFM** | Describes a Zarr v3 layout for storing EEG tensors, masks, event tables, and reproducible subject splits. | [Storage design paper](https://arxiv.org/abs/2611.11149) |
-
-## Add a resource
-
-Open a pull request and copy a row from the relevant table. Add models, benchmarks, and tools here, datasets in the dataset guide, and reviews in the survey guide. A model or review can be included as soon as its paper is available. Add official code, weights, or data links when available. [Dataset guide](DATASETS.md) · [Survey guide](SURVEYS.md)
-
-```markdown
-| **Model** (venue, year) | Training objective and downstream use | [Paper](PAPER_URL) · [Code](CODE_URL) · [Weights](WEIGHTS_URL) |
-| **Dataset** | Recordings and task or labels | [Data and access terms](DATA_URL) · [Dataset paper](PAPER_URL) |
-| **Review author(s)** (year, venue) | Research question and scope | [Full paper title](PAPER_URL) |
-```
-
-For a **model**, name the training target and one downstream use. For a **dataset**, name the recording modality, task, and access conditions. For a **benchmark**, identify the held-out unit (such as a person or a recording) when describing a result. Report pretraining exposure, the downstream split, and access to labeled or unlabeled target data separately. If the source leaves one of those details open, write “not reported.” For a **review** or **tool**, describe the question it covers or the operation it supports.
