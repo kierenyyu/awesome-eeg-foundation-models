@@ -1,6 +1,6 @@
 # Awesome EEG Foundation Models
 
-A curated guide to pretrained models for scalp electroencephalography (EEG). Start with the models to see what each encoder learns to predict, or use the benchmarks to see how researchers test transfer across people, datasets, and tasks.
+A curated guide to pretrained models for scalp electroencephalography (EEG). Browse 70 model families by pretraining objective and 12 benchmarks by evaluation protocol. Companion guides index EEG recordings, pretraining corpora, and reviews. [Dataset guide](DATASETS.md) · [Survey guide](SURVEYS.md)
 
 ## Contents
 
@@ -133,7 +133,14 @@ The survey indexes 70 method families. Each row describes the objective of the t
 
 ## Datasets and corpora
 
-- **EEG Motor Movement/Imagery Dataset** (PhysioNet, v1.0.0) provides open access to 64-channel scalp EEG during executed and imagined movements. Use the run descriptions together with the event codes to select motor imagery trials. [Data and event codes](https://physionet.org/content/eegmmidb/1.0.0/)
+The dataset guide lists 90 datasets or dataset families by task, with links to original recordings, access requests, or the dataset paper. It identifies shared source archives, returning participants in longitudinal cohorts, and alternative names used by benchmarks. [Full dataset guide](DATASETS.md)
+
+| Data or task | Browse |
+| --- | --- |
+| Clinical recordings and sleep | [Clinical EEG and epilepsy](DATASETS.md#clinical-eeg-and-epilepsy) · [Sleep and polysomnography](DATASETS.md#sleep-and-polysomnography) |
+| BCI paradigms | [Motor imagery and movement](DATASETS.md#motor-imagery-and-movement) · [Visual stimulation and event-related potentials](DATASETS.md#visual-stimulation-and-event-related-potentials) |
+| Affect, cognition, and multimodal recordings | [Emotion, vigilance, and workload](DATASETS.md#emotion-vigilance-and-workload) · [Vision, language, and auditory attention](DATASETS.md#vision-language-and-auditory-attention) |
+| Pretraining and dataset discovery | [10 training releases and source inventories](DATASETS.md#pretraining-releases-and-source-inventories) · [Larger catalogs and benchmark manifests](DATASETS.md#larger-dataset-and-benchmark-catalogs) |
 
 ## Evaluation benchmarks
 
@@ -168,18 +175,40 @@ These 12 suites compare models under shared evaluation protocols. Coverage refer
 
 ## Surveys and reviews
 
-- **Self-supervised Learning for Electroencephalogram** (Weng et al., ACM Computing Surveys, 2025) reviews EEG pretraining tasks and how researchers transfer learned features to downstream applications. [Paper](https://doi.org/10.1145/3736574) · [Open manuscript](https://arxiv.org/abs/2401.05446)
+The reading guide covers 26 papers. Start with Weng et al. for self-supervised objectives, Kuruppu et al. for evidence on transfer and pretraining overlap, or EEG-FM-Compass for a review paired with original benchmark results. [Full survey guide](SURVEYS.md)
+
+- [EEG foundation models and pretraining](SURVEYS.md#eeg-foundation-models-and-pretraining)
+- [Brain, language, and biosignal foundation models](SURVEYS.md#brain-language-and-biosignal-foundation-models)
+- [EEG representation learning and transfer](SURVEYS.md#eeg-representation-learning-and-transfer)
+- [Clinical and affective EEG applications](SURVEYS.md#clinical-and-affective-eeg-applications)
 
 ## Software and tools
 
-- **Braindecode** (v2.1.0) provides PyTorch implementations of EEG models and utilities for preparing windowed datasets and training decoders. [Documentation](https://braindecode.org/stable/index.html)
+| Resource | What it supports | Official source |
+| --- | --- | --- |
+| **MNE-Python** | Read raw EEG, set montages and references, filter, epoch, and inspect recordings. | [Documentation and tutorials](https://mne.tools/stable/) |
+| **EEG-BIDS** | Specify EEG file layouts, channel metadata, events, and electrode coordinates so other tools can interpret a release. | [EEG specification](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/electroencephalography.html) |
+| **MNE-BIDS** | Read and write electrophysiology recordings and metadata in BIDS from Python. | [Documentation](https://mne.tools/mne-bids/stable/) |
+| **EEGLAB** | Inspect and preprocess EEG, run independent component analysis, and analyze event-related responses in MATLAB. | [Project and tutorials](https://eeglab.org/) |
+| **FieldTrip** | Analyze EEG, MEG, and intracranial data in MATLAB, including time–frequency and source analyses. | [Project and tutorials](https://www.fieldtriptoolbox.org/) |
+| **autoreject** | Identify bad epochs and interpolate affected sensors in epoched EEG and MEG recordings. | [Documentation](https://autoreject.github.io/stable/) |
+| **YASA** | Stage sleep from PSG and detect events such as spindles and slow waves. | [Documentation](https://yasa-sleep.org/) |
+| **Braindecode** | Prepare windowed EEG datasets and train PyTorch decoders. | [Documentation](https://braindecode.org/stable/index.html) |
+| **TorchEEG** | Load EEG datasets, apply transforms, and train or evaluate PyTorch models. | [Documentation](https://torcheeg.readthedocs.io/en/latest/) |
+| **MOABB** | Run the same BCI pipelines on multiple datasets using within-session, cross-session, or cross-subject evaluation. | [Dataset and evaluation APIs](https://moabb.neurotechx.com/docs/) · [Paper](https://doi.org/10.1088/1741-2552/aadea0) |
+| **EEGDash** | Discover EEG datasets and load selected recordings for experiments in Python. | [Project documentation](https://eegdash.org/) · [Versioned corpus](DATASETS.md#pretraining-releases-and-source-inventories) |
+| **NeuroDoc** | Convert study descriptions and annotation rules into executable downstream EEG tasks. | [Paper](https://neurips.cc/virtual/2026/poster/139164) · [Code](https://github.com/Baizhige/neurodoc) · [Standardized datasets](https://eeg.fm/datasets/) |
+| **NeuroInfra** | Look up model input requirements and adapters for evaluating pretrained and supervised models through a common interface. | [Model registry and interface](https://neuroinfra.net/models) |
+| **ZarrFM** | Describes a Zarr v3 layout for storing EEG tensors, masks, event tables, and reproducible subject splits. | [Storage design paper](https://arxiv.org/abs/2611.11149) |
 
 ## Add a resource
 
-Open a pull request and choose the closest section above. For a model or benchmark, copy a row from the corresponding table. The paper link alone is sufficient. For other resources, use the bullet below. Use the paper venue and year for publications or the release version for data and software. Include one primary source and add links to code, weights, or data when available.
+Open a pull request and copy a row from the relevant table. Add models, benchmarks, and tools here, datasets in the dataset guide, and reviews in the survey guide. A model or review can be included as soon as its paper is available. Add official code, weights, or data links when available. [Dataset guide](DATASETS.md) · [Survey guide](SURVEYS.md)
 
 ```markdown
-- **Resource name** (venue and year, or release version) One sentence describing what it does and where it was evaluated or how it is used. [Paper or official page](PRIMARY_URL) · [Code](CODE_URL) · [Weights or data](ARTIFACT_URL)
+| **Model** (venue, year) | Training objective and downstream use | [Paper](PAPER_URL) · [Code](CODE_URL) · [Weights](WEIGHTS_URL) |
+| **Dataset** | Recordings and task or labels | [Data and access terms](DATA_URL) · [Dataset paper](PAPER_URL) |
+| **Review author(s)** (year, venue) | Research question and scope | [Full paper title](PAPER_URL) |
 ```
 
 For a **model**, name the training target and one downstream use. For a **dataset**, name the recording modality, task, and access conditions. For a **benchmark**, identify the held-out unit (such as a person or a recording) when describing a result. Report pretraining exposure, the downstream split, and access to labeled or unlabeled target data separately. If the source leaves one of those details open, write “not reported.” For a **review** or **tool**, describe the question it covers or the operation it supports.
